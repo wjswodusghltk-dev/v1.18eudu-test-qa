@@ -1,0 +1,151 @@
+
+<!-- saved from url=(0226)file:///C:/Users/USER/Documents/8.%20%EA%B8%B0%ED%83%80/%ED%81%B4%EB%A1%9C%EB%93%9C%EC%BD%94%EB%93%9C%ED%85%8C%EC%8A%A4%ED%8A%B8/%EC%A3%BC%EC%9D%98%ED%99%98%EC%9E%90_%EB%A7%8C%EB%93%A4%EA%B8%B0_%EA%B0%80%EC%9D%B4%EB%93%9C.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>주의환자 메시지 사전 준비 가이드</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Malgun Gothic","맑은 고딕",sans-serif; color:#1a1f2b; line-height:1.65;
+         max-width:960px; margin:0 auto; padding:32px 24px 80px; background:#f6f7f9; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:#5b6472; font-size:14px; margin:0 0 28px; }
+  h2 { font-size:20px; margin:40px 0 12px; padding-bottom:8px; border-bottom:2px solid #3E71F0; }
+  h3 { font-size:16px; margin:24px 0 8px; }
+  p { margin:8px 0; }
+  .card { background:#fff; border:1px solid #e3e6ec; border-radius:12px; padding:20px 22px; margin:16px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .steps { counter-reset:step; list-style:none; padding:0; margin:8px 0; }
+  .steps li { counter-increment:step; position:relative; padding:6px 0 6px 34px; }
+  .steps li::before { content:counter(step); position:absolute; left:0; top:5px; width:24px; height:24px;
+          background:#3E71F0; color:#fff; border-radius:50%; text-align:center; line-height:24px; font-size:13px; font-weight:700; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #d7dbe3; padding:9px 12px; text-align:left; vertical-align:top; }
+  th { background:#eef2fd; font-weight:700; }
+  code { background:#eef1f6; padding:1px 7px; border-radius:5px; font-size:14px; font-weight:700; color:#1a1f2b; }
+  .imgrow { display:flex; gap:14px; flex-wrap:wrap; margin:12px 0; }
+  .imgrow figure { margin:0; flex:1 1 220px; max-width:270px; }
+  .imgrow img { width:100%; border:1px solid #d7dbe3; border-radius:10px; display:block; }
+  .wide img { width:100%; max-width:100%; border:1px solid #d7dbe3; border-radius:10px; }
+  figcaption { font-size:12px; color:#5b6472; text-align:center; margin-top:6px; }
+  .warn { background:#fff6f6; border:1px solid #f3c2c2; border-left:4px solid #e14b4b; border-radius:8px; padding:14px 16px; margin:14px 0; }
+  .info { background:#eef7ff; border:1px solid #b9d8f5; border-left:4px solid #3E71F0; border-radius:8px; padding:14px 16px; margin:14px 0; }
+  .ok { color:#1f9d55; font-weight:700; }
+  .tag { display:inline-block; background:#3E71F0; color:#fff; font-size:12px; font-weight:700;
+         border-radius:6px; padding:2px 9px; margin-right:6px; }
+  .badge-high { color:#e14b4b; font-weight:700; }
+  .badge-low  { color:#7a5cff; font-weight:700; }
+  ul.tight { margin:6px 0; padding-left:20px; }
+  ul.tight li { margin:3px 0; }
+</style>
+
+</head><body><h1>주의환자 메시지 사전 준비 가이드</h1>
+<p class="sub">QA 사전 준비 작업 · 교육 발송 테스트에 앞서 <b>주의환자 데이터를 먼저 만들어 두는 절차</b>입니다. (최종수정 2026-07-24)</p>
+
+<h2>1. 이 과정을 왜 하나</h2>
+<div class="card">
+  <p>교육 발송 테스트 중 <b>주의환자 메시지</b>를 보내보려면, 그 전에 <b>혈압·혈당 이상치가 기록된 환자</b>가 있어야 합니다.
+     주의환자는 <b>환자앱에서 이상치를 직접 입력</b>하면 만들어집니다.</p>
+  <p>이 가이드는 테스터가 자기 테스트 환자 계정으로 <b>혈압 2종(고·저) + 혈당 2종(고·저)</b>, 총 <b>4건</b>의 주의환자를
+     만들고, 각각 맞는 안내 팝업이 뜨는지 확인하는 것까지를 다룹니다.</p>
+  <p><b>완료 기준:</b> 4개 케이스 각각 입력 직후 <span class="ok">해당 상태 팝업(예: "저혈압입니다")이 뜨면 성공</span>입니다.
+     팝업이 뜬 이상치 데이터가 곧 의사웹 주의환자 목록의 재료가 됩니다.</p>
+</div>
+
+<div class="info">
+  <b>왜 지금 미리 만들어 두나</b><br>
+  이번 개편으로 <b>앱 내 메시지도 바뀌면서</b>, 개편 이후에도 이 <b>주의환자 메시지 이력이 그대로 보이는지</b>를
+  확인해야 합니다. 그러려면 <b>확인에 쓸 이력을 지금 만들어 보유</b>하고 있어야 합니다.
+  그래서 이 4건을 사전에 만들어 두는 것입니다.
+</div>
+
+<h2>2. 시작 전 준비 (중요)</h2>
+
+<h3>2-1. 주의환자 알림 기준</h3>
+<table>
+  <tbody><tr><th>항목</th><th class="badge-low">저 (이하일 때)</th><th class="badge-high">고 (이상일 때)</th><th>비고</th></tr>
+  <tr><td><b>혈압</b></td><td>90 / 60 mmHg 이하</td><td>180 / 110 mmHg 이상</td><td>수축기·이완기 중 <b>하나라도</b> 해당하면 트리거</td></tr>
+  <tr><td><b>혈당</b></td><td>54 mg/dL 이하</td><td>150 mg/dL 이상</td><td>정상·당뇨 환자 모두 알림 사용중</td></tr>
+</tbody></table>
+
+<div class="wide"><img src="./주의환자 메시지 사전 준비 가이드_files/ref_bp.png"><figcaption style="text-align:center">혈압 목표·주의기준 설정 (정상=미사용 / 고혈압환자=사용중)</figcaption></div>
+<div class="wide"><img src="./주의환자 메시지 사전 준비 가이드_files/ref_glucose.png"><figcaption style="text-align:center">혈당 목표·주의기준 설정 (저 54↓ / 고 150↑, 정상·당뇨 모두 사용중)</figcaption></div>
+
+<h2>3. 케이스 4종 (모두 수행)</h2>
+
+<div class="info" style="margin-bottom:20px">
+  <b>공통 진입 경로</b><br>
+  ① 웰체크 QA 앱 실행 → ② 홈 화면의 <b>건강체크</b> 영역에서 <b>혈압</b> 또는 <b>혈당</b> 카드의
+  <b>[입력하기]</b> 버튼 → ③ 입력 화면에서 아래 값 입력 → ④ 하단 <b>[혈압 입력]/[혈당 입력]</b> 버튼 →
+  ⑤ <b>팝업 확인</b>
+</div>
+
+<div class="imgrow">
+  <figure><img src="./주의환자 메시지 사전 준비 가이드_files/home.png"><figcaption>① 홈 &gt; 건강체크 &gt; 혈압·혈당 [입력하기]</figcaption></figure>
+  <figure><img src="./주의환자 메시지 사전 준비 가이드_files/bp_input.png"><figcaption>② 혈압 입력 화면 (수축기·이완기·맥박)</figcaption></figure>
+  <figure><img src="./주의환자 메시지 사전 준비 가이드_files/glucose_input.png"><figcaption>② 혈당 &gt; [+혈당입력]</figcaption></figure>
+</div>
+
+<!-- 케이스 1 -->
+<div class="card">
+  <h3><span class="tag">CASE 1</span> 혈압 — 고혈압</h3>
+  <p><b>경로</b>: 앱 &gt; 홈 &gt; 건강체크 &gt; <b>혈압</b> [입력하기]</p>
+  <table>
+    <tbody><tr><th>입력값</th><th>기대 결과 (팝업)</th></tr>
+    <tr><td>수축기 <code>190</code> / 이완기 <code>100</code> mmHg</td>
+        <td><span class="ok">"혈압이 높습니다"</span> 팝업 → [확인]</td></tr>
+  </tbody></table>
+  <div class="imgrow"><figure><img src="./주의환자 메시지 사전 준비 가이드_files/popup_bp_high.png"><figcaption>고혈압 안내 팝업</figcaption></figure></div>
+</div>
+
+<!-- 케이스 2 -->
+<div class="card">
+  <h3><span class="tag">CASE 2</span> 혈압 — 저혈압</h3>
+  <p><b>경로</b>: 앱 &gt; 홈 &gt; 건강체크 &gt; <b>혈압</b> [입력하기]</p>
+  <table>
+    <tbody><tr><th>입력값</th><th>기대 결과 (팝업)</th></tr>
+    <tr><td>수축기 <code>80</code> / 이완기 <code>50</code> mmHg</td>
+        <td><span class="ok">"혈압이 목표대비 낮아요"</span> 팝업 → [확인]</td></tr>
+  </tbody></table>
+  <div class="imgrow"><figure><img src="./주의환자 메시지 사전 준비 가이드_files/popup_bp_low.png"><figcaption>저혈압 안내 팝업</figcaption></figure></div>
+</div>
+
+<!-- 케이스 3 -->
+<div class="card">
+  <h3><span class="tag">CASE 3</span> 혈당 — 고혈당</h3>
+  <p><b>경로</b>: 앱 &gt; 홈 &gt; 건강체크 &gt; <b>혈당</b> [입력하기] (또는 혈당 상세 &gt; [+혈당입력])</p>
+  <table>
+    <tbody><tr><th>입력값</th><th>기대 결과 (팝업)</th></tr>
+    <tr><td>혈당 <code>200</code> mg/dL</td>
+        <td><span class="ok">고혈당 안내 팝업</span> (예: "혈당이 높습니다") → [확인]</td></tr>
+  </tbody></table>
+  <p style="font-size:13px;color:#5b6472">※ 고혈당 팝업은 캡처본이 없어 문구는 실제 화면에서 확인하세요. 팝업이 뜨면 성공입니다.</p>
+</div>
+
+<!-- 케이스 4 -->
+<div class="card">
+  <h3><span class="tag">CASE 4</span> 혈당 — 저혈당</h3>
+  <p><b>경로</b>: 앱 &gt; 홈 &gt; 건강체크 &gt; <b>혈당</b> [입력하기] (또는 혈당 상세 &gt; [+혈당입력])</p>
+  <table>
+    <tbody><tr><th>입력값</th><th>기대 결과 (팝업)</th></tr>
+    <tr><td>혈당 <code>40</code> mg/dL</td>
+        <td><span class="ok">"저혈당입니다"</span> 팝업 → [확인]</td></tr>
+  </tbody></table>
+  <div class="imgrow"><figure><img src="./주의환자 메시지 사전 준비 가이드_files/popup_glucose_low.png"><figcaption>저혈당 안내 팝업</figcaption></figure></div>
+</div>
+
+<h2>4. 결과 확인</h2>
+<div class="card">
+  <p>4건을 만들면, 이 이상치는 의사웹 <b>주의환자 목록</b>에 잡히고, 의사가 주의환자 메시지를 보내면
+     환자앱 <b>주치의 메시지 방</b>에 아래처럼 <b>케이스별 상태 카드</b>로 도착합니다.
+     이 카드가 개편 후에도 그대로 보이는지가 이번 테스트의 확인 대상입니다.</p>
+  <div class="wide"><img src="./주의환자 메시지 사전 준비 가이드_files/result_cases.png"><figcaption style="text-align:center">케이스별 주의환자 메시지 (좌→우: 고혈당 · 저혈당 · 고혈압 · 저혈압)</figcaption></div>
+</div>
+
+<h2>체크리스트</h2>
+<table>
+  <tbody><tr><th>#</th><th>케이스</th><th>입력값</th><th>팝업 확인</th></tr>
+  <tr><td>1</td><td>혈압 고혈압</td><td>190/100</td><td>□</td></tr>
+  <tr><td>2</td><td>혈압 저혈압</td><td>80/50</td><td>□</td></tr>
+  <tr><td>3</td><td>혈당 고혈당</td><td>200</td><td>□</td></tr>
+  <tr><td>4</td><td>혈당 저혈당</td><td>40</td><td>□</td></tr>
+</tbody></table>
+</body></html>
